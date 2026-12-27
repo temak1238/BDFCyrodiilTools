@@ -1,0 +1,10 @@
+<Bindings>
+    <Layer name="SI_KEYBINDINGS_LAYER_GENERAL">
+        <Category name="SI_KEYBINDINGS_CATEGORY_TEMAKSCYRODIILTOOLS">
+            <!-- former id, kept so existing key bindings survive -->
+            <Action name="WORTHYMAILOPENER_RUN">
+                <Down>TemaksCyrodiilTools.ToggleCleanup()</Down>
+            </Action>
+        </Category>
+    </Layer>
+</Bindings>
