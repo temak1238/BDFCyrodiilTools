@@ -3,8 +3,8 @@
 TemaksCyrodiilTools = {
     name = "TemaksCyrodiilTools",
     title = "Temaks Cyrodiil Tools",
-    author = "temak1238",
-    version = "1.0.0",
+    author = "@temak1238 (PC/EU)",
+    version = "1.2.2",
     savedVars = "TemaksCyrodiilTools_SV",
 }
 local TCT = TemaksCyrodiilTools

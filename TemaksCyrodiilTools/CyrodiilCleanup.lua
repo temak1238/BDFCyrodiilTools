@@ -175,7 +175,7 @@ local function Finish(reason)
         if sv.keepUncollected then
             Print("%d items are missing from your set collection and were not marked.", r.uncollected)
         else
-            Print("|cFF6666Warning:|r %d of the items marked as junk are still missing from your set collection.", r.uncollected)
+            Print("%d of the items marked as junk are missing from your set collection. Selling them to a merchant adds them once they can no longer be bought back.", r.uncollected)
         end
     end
 end
@@ -597,7 +597,10 @@ local function GetSubmenu()
             name = "Enabled",
             tooltip = "Turns " .. ACTION_NAME .. " on or off.",
             getFunc = function() return sv.enabled end,
-            setFunc = function(value) sv.enabled = value end,
+            setFunc = function(value)
+                sv.enabled = value
+                if not value then Finish("Stopped.") end  -- does nothing when idle
+            end,
             default = DEFAULTS.enabled,
         },
         {

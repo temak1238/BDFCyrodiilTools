@@ -1,8 +1,10 @@
 # Temaks Cyrodiil Tools
 
-An Elder Scrolls Online addon by **temak1238** with two tools for Cyrodiil. Each tool has its own collapsible category in the settings and can be turned on or off separately.
+An Elder Scrolls Online addon by **@temak1238 (PC/EU)** with four tools for Cyrodiil. Each tool has its own collapsible category in the settings and can be turned on or off separately.
 
 - **Cyrodiil Cleanup** clears out your Cyrodiil rewards with one key press.
+- **Auto Sell Junk** sells everything marked as junk when you talk to a merchant.
+- **Repair and Recharge** repairs your gear at merchants and recharges your weapons with soul gems.
 - **Quick Keep Claim** claims a keep for your guild as soon as you interact with it.
 
 ## Installation
@@ -25,7 +27,7 @@ Tamriel Trade Centre is optional and only needed for the price limit.
 3. Opens the reward containers, the Cyrodiil rucksacks (Battlemaster's, Bounty Hunter's, Gladiator's, Warmaster's) and the "Waxed ... Parcel" containers.
 4. Marks the weapons, armor and jewelry from those containers as junk.
 
-Transmutation Geodes are never opened or marked. Gear that was already in your bag is left alone, and so are containers you have locked. The addon never sells or destroys anything.
+Transmutation Geodes are never opened or marked. Gear that was already in your bag is left alone, and so are containers you have locked. Cyrodiil Cleanup itself never sells or destroys anything.
 
 | Where you press the key | What happens |
 |---|---|
@@ -45,7 +47,29 @@ Press the key again to stop.
 | Minimum TTC price to keep | 5000 |
 | Keep uncollected set items | **off** |
 
-> **Note:** By default, gear that is still missing from your set collection is marked as junk too. Turn on "Keep uncollected set items" if you want to keep it, especially if another addon sells your junk automatically.
+> **Note:** By default, gear that is still missing from your set collection is marked as junk too. Selling it to a merchant adds it to the collection once it can no longer be bought back. Turn on "Keep uncollected set items" if you would rather keep the item itself.
+
+## Auto Sell Junk
+
+Sells all junk as soon as a merchant window opens and shows the number of items and the gold in chat.
+
+| Setting | Default |
+|---|---|
+| Enabled | **off** |
+
+> **Note:** This sells everything marked as junk, no matter what marked it, and without confirmation. Stolen items are not sold.
+
+## Repair and Recharge
+
+Repairs everything you wear and carry as soon as a merchant window opens. Recharges equipped weapons, including the backup bar, when their enchantment runs low.
+
+| Setting | Default |
+|---|---|
+| Enabled | **off** |
+| Repair at merchants | on |
+| Recharge weapons | on |
+| Recharge at or below (%) | 10 |
+| Use crown soul gems | off |
 
 ## Quick Keep Claim
 
