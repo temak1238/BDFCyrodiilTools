@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2
+
+- **New: Negate Alert** shows a fading screen border, a text and a sound when you are standing in an enemy Negate, and a friendly variant for Absorption Field
+- Border width, border strength and colors can be adjusted, optionally using the effect colors from the gameplay settings of the game
+
 ## 1.2.2
 
 - **New: Auto Sell Junk** sells everything marked as junk at merchants (off by default)

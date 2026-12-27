@@ -1,8 +1,8 @@
 ## Title: Temaks Cyrodiil Tools
-## Description: Cyrodiil Cleanup empties reward mails, opens the containers and marks the gear as junk. Quick Keep Claim claims keeps instantly for your guilds. Auto Sell Junk sells your junk at merchants. Repair and Recharge keeps your gear ready.
+## Description: Cyrodiil Cleanup empties reward mails, opens the containers and marks the gear as junk. Quick Keep Claim claims keeps instantly for your guilds. Auto Sell Junk sells your junk at merchants. Repair and Recharge keeps your gear ready. Negate Alert shows hostile and friendly Negates.
 ## Author: @temak1238 (PC/EU)
-## Version: 1.2.2
-## AddOnVersion: 122
+## Version: 1.3.2
+## AddOnVersion: 132
 ## APIVersion: 101051 101052
 ## DependsOn: LibAddonMenu-2.0
 ## OptionalDependsOn: TamrielTradeCentre
@@ -13,4 +13,5 @@ CyrodiilCleanup.lua
 AutoSellJunk.lua
 RepairAndRecharge.lua
 QuickKeepClaim.lua
+NegateAlert.lua
 Bindings.xml

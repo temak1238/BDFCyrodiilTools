@@ -1,11 +1,12 @@
 # Temaks Cyrodiil Tools
 
-An Elder Scrolls Online addon by **@temak1238 (PC/EU)** with four tools for Cyrodiil. Each tool has its own collapsible category in the settings and can be turned on or off separately.
+An Elder Scrolls Online addon by **@temak1238 (PC/EU)** with a collection of tools for Cyrodiil. Each tool has its own collapsible category in the settings and can be turned on or off separately.
 
 - **Cyrodiil Cleanup** clears out your Cyrodiil rewards with one key press.
 - **Auto Sell Junk** sells everything marked as junk when you talk to a merchant.
 - **Repair and Recharge** repairs your gear at merchants and recharges your weapons with soul gems.
 - **Quick Keep Claim** claims a keep for your guild as soon as you interact with it.
+- **Negate Alert** warns you when you are standing in an enemy Negate.
 
 ## Installation
 
@@ -86,6 +87,26 @@ Claims instantly when you open the claim dialog at a keep, without guild selecti
 The guild list is checked from top to bottom. Guilds that already own a keep, or in which you lack the claim permission, are skipped. If none of your guilds can claim, the normal dialog stays open.
 
 > **Note:** There is no confirmation. Interacting with a claimable keep claims it right away.
+
+## Negate Alert
+
+Shows a colored screen border and a text while a Negate affects you: "ENEMY NEGATE" for a hostile one, "FRIENDLY NEGATE" for a friendly Absorption Field. If both overlap, the enemy one is shown.
+
+| Setting | Default |
+|---|---|
+| Enabled | on |
+| Show friendly Negates | on |
+| Colored screen border | on |
+| Border width | 140 |
+| Border strength (%) | 45 |
+| Text on screen | on |
+| Sound for enemy Negates | on |
+| Use the game's effect colors | off |
+| Enemy color / Friendly color | red / green |
+
+"Use the game's effect colors" takes the enemy and friendly ground effect colors from the gameplay settings of the game. Use the two test buttons to see the result.
+
+> **Note:** Addons cannot recolor the Negate itself or see where other players place one, so the alert appears once you are inside. Friendly Negate Magic and Suppression Field have no effect on allies and cannot be shown.
 
 ## Commands
 
