@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.3
+
+- Repair and Recharge now waits until combat has ended before it recharges weapons. The old behavior is available as an option.
+- Requires LibAddonMenu-2.0 version 43 or newer
+- Uses event filters everywhere, so the addon does less work in the background
+- Added an AI disclosure and credits to the README and the ZeniMax notice to the manifest
+
 ## 1.3.2
 
 - **New: Negate Alert** shows a fading screen border, a text and a sound when you are standing in an enemy Negate, and a friendly variant for Absorption Field

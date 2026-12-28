@@ -8,9 +8,11 @@ An Elder Scrolls Online addon by **@temak1238 (PC/EU)** with a collection of too
 - **Quick Keep Claim** claims a keep for your guild as soon as you interact with it.
 - **Negate Alert** warns you when you are standing in an enemy Negate.
 
+> **AI disclosure:** The code of this addon was written by an AI assistant (Claude by Anthropic) under the direction of @temak1238, who tests it in the game.
+
 ## Installation
 
-1. Install [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html), which is required.
+1. Install [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html), version 43 or newer, which is required.
 2. Download `TemaksCyrodiilTools-<version>.zip` from the [latest release](https://github.com/temak1238/TemaksCyrodiilTools/releases/latest). Do not use the "Source code" archives, they have a different folder layout.
 3. Extract it into `Documents\Elder Scrolls Online\live\AddOns`, so that you get `AddOns\TemaksCyrodiilTools\TemaksCyrodiilTools.txt`.
 4. Restart the game and enable **Temaks Cyrodiil Tools** in the add-ons list.
@@ -62,13 +64,14 @@ Sells all junk as soon as a merchant window opens and shows the number of items 
 
 ## Repair and Recharge
 
-Repairs everything you wear and carry as soon as a merchant window opens. Recharges equipped weapons, including the backup bar, when their enchantment runs low.
+Repairs everything you wear and carry as soon as a merchant window opens. Recharges equipped weapons, including the backup bar, when their enchantment runs low. By default this waits until combat has ended.
 
 | Setting | Default |
 |---|---|
 | Enabled | **off** |
 | Repair at merchants | on |
 | Recharge weapons | on |
+| Also recharge in combat | off |
 | Recharge at or below (%) | 10 |
 | Use crown soul gems | off |
 
@@ -131,6 +134,17 @@ Cleanup settings are saved per account, keep claim settings per account and serv
 ## Troubleshooting
 
 The last cleanup run is logged in `SavedVariables\TemaksCyrodiilTools.lua` under `log`. The game writes that file on `/reloadui` or logout. It also contains your account name, guild names and mail subjects, so remove those before posting it publicly.
+
+## Credits
+
+These addons were looked at for ideas and for how to use the game's API. No code was copied from them.
+
+- RdK Group Tool by @s0rdrak: claiming keeps with a guild priority list, recharging weapons
+- LuiExtended / LuiData by @dack_janiels and others: ability ids of the Negate variants (MIT License)
+- PersonalAssistant: opening containers, selling junk, repairing and recharging
+- Dolgubon's Lazy Writ Creator: handling reward mails
+
+The settings menu uses LibAddonMenu-2.0.
 
 ## License
 

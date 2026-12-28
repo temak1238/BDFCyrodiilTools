@@ -11,6 +11,7 @@ local DEFAULTS = {
     enabled = false,            -- spends gold and soul gems, so it is opt-in
     repair = true,
     recharge = true,
+    rechargeInCombat = false,   -- ZOS does not want addons to automate parts of combat
     rechargePercent = 10,
     useCrownGems = false,
 }
@@ -65,6 +66,7 @@ end
 
 local function CheckWeapons()
     if not sv.enabled or not sv.recharge or IsUnitDeadOrReincarnating("player") then return end
+    if IsUnitInCombat("player") and not sv.rechargeInCombat then return end  -- checked again when combat ends
     local now = GetGameTimeMilliseconds()
     for _, weaponSlot in ipairs(WEAPON_SLOTS) do
         local pending = chargedAt[weaponSlot] and now - chargedAt[weaponSlot] < PENDING_MS
@@ -86,12 +88,6 @@ local function CheckWeapons()
     end
 end
 
-local function OnSlotUpdate(_, bagId, _, _, _, updateReason)
-    if bagId == BAG_WORN and updateReason == INVENTORY_UPDATE_REASON_ITEM_CHARGE then
-        CheckWeapons()
-    end
-end
-
 -- ---------------------------------------------------------------------------
 -- Settings
 -- ---------------------------------------------------------------------------
@@ -107,7 +103,7 @@ local function Checkbox(key, name, tooltip)
             CheckWeapons()
         end,
         disabled = key ~= "enabled" and function()
-            return not sv.enabled or (key == "useCrownGems" and not sv.recharge)
+            return not sv.enabled or ((key == "useCrownGems" or key == "rechargeInCombat") and not sv.recharge)
         end or nil,
         default = DEFAULTS[key],
     }
@@ -122,6 +118,7 @@ local function GetSubmenu()
             Checkbox("enabled", "Enabled", "Turns " .. TITLE .. " on or off."),
             Checkbox("repair", "Repair at merchants", "Repairs everything you wear and carry for gold as soon as a merchant window opens."),
             Checkbox("recharge", "Recharge weapons", "Uses a filled soul gem when the enchantment of an equipped weapon runs low."),
+            Checkbox("rechargeInCombat", "Also recharge in combat", "Off: weapons are recharged as soon as combat ends."),
             {
                 type = "slider",
                 name = "Recharge at or below (%)",
@@ -142,7 +139,10 @@ end
 local function Initialize()
     sv = ZO_SavedVars:NewAccountWide(TCT.savedVars, 1, "RepairAndRecharge", DEFAULTS)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_OPEN_STORE, OnOpenStore)
-    EVENT_MANAGER:RegisterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnSlotUpdate)
+    EVENT_MANAGER:RegisterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, CheckWeapons)
+    EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE,
+        REGISTER_FILTER_BAG_ID, BAG_WORN,
+        REGISTER_FILTER_INVENTORY_UPDATE_REASON, INVENTORY_UPDATE_REASON_ITEM_CHARGE)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_ACTIVE_WEAPON_PAIR_CHANGED, CheckWeapons)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE, CheckWeapons)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, CheckWeapons)

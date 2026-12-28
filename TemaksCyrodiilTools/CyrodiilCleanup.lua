@@ -465,8 +465,9 @@ local function OnLootFailed()
     if run and run.state == "open_container" then run.lootFailed = true end
 end
 
-local function OnSlotUpdate(_, bagId, slot, isNewItem)
-    if not run or not isNewItem or bagId ~= BAG_BACKPACK then return end
+-- Event filters limit this to new items in the backpack.
+local function OnSlotUpdate(_, bagId, slot)
+    if not run then return end
     local link = GetItemLink(bagId, slot, LINK_STYLE_DEFAULT)
     if link == "" then return end
     local itemId = GetItemLinkItemId(link)
@@ -697,6 +698,8 @@ local function Initialize()
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_LOOT_UPDATED, OnLootUpdated)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_LOOT_ITEM_FAILED, OnLootFailed)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnSlotUpdate)
+    EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE,
+        REGISTER_FILTER_BAG_ID, BAG_BACKPACK, REGISTER_FILTER_IS_NEW_ITEM, true)
 
     SLASH_COMMANDS["/cleanup"] = OnSlash
     AddKeybindButtons()

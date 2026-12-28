@@ -1,12 +1,16 @@
 ## Title: Temaks Cyrodiil Tools
 ## Description: Cyrodiil Cleanup empties reward mails, opens the containers and marks the gear as junk. Quick Keep Claim claims keeps instantly for your guilds. Auto Sell Junk sells your junk at merchants. Repair and Recharge keeps your gear ready. Negate Alert shows hostile and friendly Negates.
 ## Author: @temak1238 (PC/EU)
-## Version: 1.3.2
-## AddOnVersion: 132
+## Version: 1.3.3
+## AddOnVersion: 133
 ## APIVersion: 101051 101052
-## DependsOn: LibAddonMenu-2.0
+## DependsOn: LibAddonMenu-2.0>=43
 ## OptionalDependsOn: TamrielTradeCentre
 ## SavedVariables: TemaksCyrodiilTools_SV
+
+; This Add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates.
+; The Elder Scrolls and related logos are registered trademarks or trademarks of ZeniMax Media Inc. in the United States and/or other countries.
+; All rights reserved.
 
 TemaksCyrodiilTools.lua
 CyrodiilCleanup.lua

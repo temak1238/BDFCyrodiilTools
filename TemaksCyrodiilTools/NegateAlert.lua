@@ -1,6 +1,7 @@
 -- Module: shows whether the Negate the player is standing in is hostile or friendly.
 -- The game does not let addons recolor the dome or locate Negates of other players,
 -- so this reacts to the effects a Negate has on the player.
+-- The ability ids were looked up in LuiData, part of LuiExtended (MIT License).
 local TCT = TemaksCyrodiilTools
 
 local NAME = TCT.name .. "_NegateAlert"
@@ -208,8 +209,8 @@ end
 -- Events
 -- ---------------------------------------------------------------------------
 
-local function OnEffectChanged(_, changeType, effectSlot, effectName, unitTag, _, _, _, _, _, effectType, _, _, _, _, abilityId, sourceType)
-    if not sv.enabled or unitTag ~= "player" then return end
+local function OnEffectChanged(_, changeType, effectSlot, effectName, _, _, _, _, _, _, effectType, _, _, _, _, abilityId, sourceType)
+    if not sv.enabled then return end
     if changeType == EFFECT_RESULT_FADED then
         if activeEffects[effectSlot] then
             activeEffects[effectSlot] = nil
@@ -230,8 +231,8 @@ local function OnEffectChanged(_, changeType, effectSlot, effectName, unitTag, _
     end
 end
 
-local function OnCombatEvent(_, result, isError, abilityName, _, _, _, sourceType, _, targetType, _, _, _, _, _, _, abilityId)
-    if not sv.enabled or isError or targetType ~= COMBAT_UNIT_TYPE_PLAYER or result == ACTION_RESULT_EFFECT_FADED then
+local function OnCombatEvent(_, result, _, abilityName, _, _, _, sourceType, _, _, _, _, _, _, _, _, abilityId)
+    if not sv.enabled or result == ACTION_RESULT_EFFECT_FADED then
         return
     end
     Remember("combat", abilityId, abilityName, result, sourceType)
@@ -339,7 +340,8 @@ local function Initialize()
         for abilityId in pairs(ids) do
             local name = NAME .. abilityId
             EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnCombatEvent)
-            EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT, REGISTER_FILTER_ABILITY_ID, abilityId)
+            EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT, REGISTER_FILTER_ABILITY_ID, abilityId,
+                REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
         end
     end
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_DEAD, Reset)
