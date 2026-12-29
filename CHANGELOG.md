@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.4
+
+- Cyrodiil Cleanup now also opens "Veterancy Rewards for the Worthy" and "Veterancy Crafting Pouch"
+
 ## 1.3.3
 
 - Repair and Recharge now waits until combat has ended before it recharges weapons. The old behavior is available as an option.

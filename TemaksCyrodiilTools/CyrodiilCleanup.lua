@@ -19,10 +19,13 @@ local CACHE_NAMES = {        -- container inside the campaign mails
     ["champions cache"] = true,
     ["champion's cache"] = true,
 }
+local VETERANCY_REWARD_NAME = "veterancy rewards for the worthy"
+local CRAFTING_POUCH_NAME = "veterancy crafting pouch"
 local PARCEL_PATTERN = "^waxed .+ parcel$"  -- crafting parcels found inside other containers
 local SLOTS_NEEDED = {       -- default is 1
     cache = 5,               -- five set pieces
     parcel = 5,              -- contents unknown, stay on the safe side
+    veterancy = 5,
 }
 local RUCKSACK_NAMES = {     -- Cyrodiil quest rewards
     ["battlemaster's rucksack"] = true,
@@ -82,7 +85,7 @@ end
 -- Item checks
 -- ---------------------------------------------------------------------------
 
--- Returns "reward", "rucksack", "parcel", "cache" or nil. Known item ids are remembered, which
+-- Returns "reward", "veterancy", "rucksack", "parcel", "cache" or nil. Known item ids are remembered, which
 -- makes the check independent of the client language later on.
 local function GetContainerKind(itemLink)
     if itemLink == "" then return nil end
@@ -95,11 +98,13 @@ local function GetContainerKind(itemLink)
     local kind
     if name == REWARD_NAME or sv.extraNames[name] then
         kind = "reward"
+    elseif name == VETERANCY_REWARD_NAME then
+        kind = "veterancy"
     elseif RUCKSACK_NAMES[name] then
         kind = "rucksack"
     elseif CACHE_NAMES[name] then
         kind = "cache"
-    elseif name:find(PARCEL_PATTERN) then
+    elseif name == CRAFTING_POUCH_NAME or name:find(PARCEL_PATTERN) then
         kind = "parcel"
     end
     if kind then sv.containerIds[itemId] = kind end
@@ -107,12 +112,13 @@ local function GetContainerKind(itemLink)
 end
 
 local function IsRewardContainer(itemLink)
-    return GetContainerKind(itemLink) == "reward"
+    local kind = GetContainerKind(itemLink)
+    return kind == "reward" or kind == "veterancy"
 end
 
 local function ShouldOpen(itemLink)
     local kind = GetContainerKind(itemLink)
-    return kind == "reward" or ((kind == "rucksack" or kind == "parcel") and sv.openRucksacks)
+    return kind == "reward" or kind == "veterancy" or ((kind == "rucksack" or kind == "parcel") and sv.openRucksacks)
         or (kind == "cache" and sv.campaignMails)
 end
 
@@ -628,7 +634,7 @@ local function GetSubmenu()
         {
             type = "checkbox",
             name = "Open Cyrodiil rucksacks and parcels",
-            tooltip = "Also opens Battlemaster's, Bounty Hunter's, Gladiator's and Warmaster's Rucksacks and the \"Waxed ... Parcel\" containers.",
+            tooltip = "Also opens Battlemaster's, Bounty Hunter's, Gladiator's and Warmaster's Rucksacks, the \"Waxed ... Parcel\" containers and Veterancy Crafting Pouches.",
             getFunc = function() return sv.openRucksacks end,
             setFunc = function(value) sv.openRucksacks = value end,
             disabled = IsOff,

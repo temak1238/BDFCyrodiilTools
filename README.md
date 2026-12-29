@@ -27,7 +27,7 @@ Tamriel Trade Centre is optional and only needed for the price limit.
 
 1. Finds the "Rewards for the Worthy!" mails and the monthly end-of-campaign mails ("For the Covenant!", "For the Dominion!", "For the Pact!").
 2. Takes the attachments and gold, then deletes each mail once it is verifiably empty.
-3. Opens the reward containers, the Cyrodiil rucksacks (Battlemaster's, Bounty Hunter's, Gladiator's, Warmaster's) and the "Waxed ... Parcel" containers.
+3. Opens the reward containers (including Veterancy Rewards for the Worthy), Veterancy Crafting Pouches, the Cyrodiil rucksacks (Battlemaster's, Bounty Hunter's, Gladiator's, Warmaster's) and the "Waxed ... Parcel" containers.
 4. Marks the weapons, armor and jewelry from those containers as junk.
 
 Transmutation Geodes are never opened or marked. Gear that was already in your bag is left alone, and so are containers you have locked. Cyrodiil Cleanup itself never sells or destroys anything.
