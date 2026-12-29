@@ -1,4 +1,4 @@
--- Module: empties Cyrodiil reward mails, opens the containers, marks gear as junk.
+-- Module: empties Cyrodiil reward mails, opens the containers, marks gear and known scripts as junk.
 local TCT = TemaksCyrodiilTools
 
 local NAME = TCT.name .. "_Cleanup"
@@ -40,6 +40,7 @@ local DEFAULTS = {
     campaignMails = true,
     openRucksacks = true,
     markJunk = true,
+    junkKnownScripts = false,
     keepUncollected = false,
     keepByPrice = true,
     keepPrice = 5000,
@@ -134,10 +135,20 @@ local function GetSuggestedPrice(itemLink)
     return ok and info and info.SuggestedPrice or nil
 end
 
--- Jewelry is ITEMTYPE_ARMOR as well. Geodes, scripts, recall stones etc. never match.
+-- Jewelry is ITEMTYPE_ARMOR as well. Geodes, recall stones etc. never match.
 local function IsGear(itemLink)
     local itemType = GetItemLinkItemType(itemLink)
     return itemType == ITEMTYPE_ARMOR or itemType == ITEMTYPE_WEAPON
+end
+
+-- Scribing scripts are learned per character, so this only looks at the current one.
+local function IsKnownScript(itemLink)
+    return GetItemLinkItemType(itemLink) == ITEMTYPE_CRAFTED_ABILITY_SCRIPT
+        and IsCraftedAbilityScriptUnlocked(GetItemLinkItemUseReferenceId(itemLink))
+end
+
+local function ShouldJunk(itemLink)
+    return (sv.markJunk and IsGear(itemLink)) or (sv.junkKnownScripts and IsKnownScript(itemLink))
 end
 
 local function IsUncollected(itemLink)
@@ -453,12 +464,12 @@ local function OnLootUpdated()
     if targetType ~= INTERACT_TARGET_TYPE_ITEM then return end
 
     run.lootSeen = true
-    -- Remember which gear comes from our container, so nothing else gets junked.
+    -- Remember which items come from our container, so nothing else gets junked.
     for i = 1, GetNumLootItems() do
         local lootId, _, _, _, _, _, _, _, lootType = GetLootItemInfo(i)
         if lootType == LOOT_TYPE_ITEM then
             local link = GetLootItemLink(lootId, LINK_STYLE_DEFAULT)
-            if IsGear(link) then
+            if ShouldJunk(link) then
                 local itemId = GetItemLinkItemId(link)
                 run.expected[itemId] = (run.expected[itemId] or 0) + 1
             end
@@ -481,7 +492,7 @@ local function OnSlotUpdate(_, bagId, slot)
     if not count then return end
     run.expected[itemId] = count > 1 and count - 1 or nil
 
-    if not sv.markJunk then return end
+    if not ShouldJunk(link) then return end
     local price = sv.keepByPrice and GetSuggestedPrice(link)
     if price and price >= sv.keepPrice then
         run.valuable = run.valuable + 1
@@ -597,6 +608,10 @@ local function IsOff()
     return not sv.enabled
 end
 
+local function IsPriceOff()
+    return IsOff() or not (sv.markJunk or sv.junkKnownScripts) or not TamrielTradeCentrePrice
+end
+
 local function GetSubmenu()
     local controls = {
         {
@@ -643,7 +658,7 @@ local function GetSubmenu()
         {
             type = "checkbox",
             name = "Mark gear as junk",
-            tooltip = "Off: containers are only opened, nothing is marked as junk.",
+            tooltip = "Marks the weapons, armor and jewelry from the opened containers as junk.",
             getFunc = function() return sv.markJunk end,
             setFunc = function(value) sv.markJunk = value end,
             disabled = IsOff,
@@ -651,25 +666,32 @@ local function GetSubmenu()
         },
         {
             type = "checkbox",
+            name = "Mark known scripts as junk",
+            tooltip = "Marks scribing scripts from the opened containers as junk if your current character already knows them. Scripts are learned per character, so leave this off if you want to pass them on to your other characters.",
+            getFunc = function() return sv.junkKnownScripts end,
+            setFunc = function(value) sv.junkKnownScripts = value end,
+            disabled = IsOff,
+            default = DEFAULTS.junkKnownScripts,
+        },
+        {
+            type = "checkbox",
             name = "Keep valuable items (TTC)",
-            tooltip = "Gear at or above the TTC price set below is not marked as junk.",
+            tooltip = "Items at or above the TTC price set below are not marked as junk.",
             getFunc = function() return sv.keepByPrice end,
             setFunc = function(value) sv.keepByPrice = value end,
-            disabled = function() return IsOff() or not sv.markJunk or not TamrielTradeCentrePrice end,
+            disabled = IsPriceOff,
             default = DEFAULTS.keepByPrice,
         },
         {
             type = "slider",
             name = "Minimum TTC price to keep",
-            tooltip = "Gear at or above this TTC price is not marked as junk. The lower value of \"TTC Suggested\" is used. Items without a TTC price are not considered valuable.",
+            tooltip = "Items at or above this TTC price are not marked as junk. The lower value of \"TTC Suggested\" is used. Items without a TTC price are not considered valuable.",
             min = 500,
             max = 100000,
             step = 500,
             getFunc = function() return sv.keepPrice end,
             setFunc = function(value) sv.keepPrice = value end,
-            disabled = function()
-                return IsOff() or not sv.markJunk or not sv.keepByPrice or not TamrielTradeCentrePrice
-            end,
+            disabled = function() return IsPriceOff() or not sv.keepByPrice end,
             default = DEFAULTS.keepPrice,
         },
         {

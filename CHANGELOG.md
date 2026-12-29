@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.5
+
+- New option for Cyrodiil Cleanup: "Mark known scripts as junk" marks scribing scripts your current character already knows (off by default)
+
 ## 1.3.4
 
 - Cyrodiil Cleanup now also opens "Veterancy Rewards for the Worthy" and "Veterancy Crafting Pouch"
