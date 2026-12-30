@@ -2,9 +2,9 @@
 -- The game does not let addons recolor the dome or locate Negates of other players,
 -- so this reacts to the effects a Negate has on the player.
 -- The ability ids were looked up in LuiData, part of LuiExtended (MIT License).
-local TCT = TemaksCyrodiilTools
+local BDF = BDFCyrodiilTools
 
-local NAME = TCT.name .. "_NegateAlert"
+local NAME = BDF.name .. "_NegateAlert"
 local TITLE = "Negate Alert"
 local TICK_MS = 100
 local HOLD_MS = 1000            -- damage and healing arrive in ticks, bridge the gaps
@@ -330,7 +330,7 @@ local function GetSubmenu()
 end
 
 local function Initialize()
-    sv = ZO_SavedVars:NewAccountWide(TCT.savedVars, 1, "NegateAlert", DEFAULTS)
+    sv = ZO_SavedVars:NewAccountWide(BDF.savedVars, 1, "NegateAlert", DEFAULTS)
     CreateWindow()
 
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_EFFECT_CHANGED, OnEffectChanged)
@@ -348,4 +348,4 @@ local function Initialize()
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, Reset)
 end
 
-TCT.RegisterModule({ Initialize = Initialize, GetSubmenu = GetSubmenu })
+BDF.RegisterModule({ Initialize = Initialize, GetSubmenu = GetSubmenu })

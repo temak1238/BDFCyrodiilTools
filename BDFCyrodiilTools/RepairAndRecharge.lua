@@ -1,7 +1,7 @@
 -- Module: repairs gear at merchants and recharges weapons with soul gems.
-local TCT = TemaksCyrodiilTools
+local BDF = BDFCyrodiilTools
 
-local NAME = TCT.name .. "_RepairAndRecharge"
+local NAME = BDF.name .. "_RepairAndRecharge"
 local TITLE = "Repair and Recharge"
 local RETRY_DELAY = 1500        -- second repair attempt, after Auto Sell Junk has earned gold
 local PENDING_MS = 3000         -- wait for the server before charging the same weapon again
@@ -137,7 +137,7 @@ local function GetSubmenu()
 end
 
 local function Initialize()
-    sv = ZO_SavedVars:NewAccountWide(TCT.savedVars, 1, "RepairAndRecharge", DEFAULTS)
+    sv = ZO_SavedVars:NewAccountWide(BDF.savedVars, 1, "RepairAndRecharge", DEFAULTS)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_OPEN_STORE, OnOpenStore)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, CheckWeapons)
     EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE,
@@ -148,4 +148,4 @@ local function Initialize()
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, CheckWeapons)
 end
 
-TCT.RegisterModule({ Initialize = Initialize, GetSubmenu = GetSubmenu })
+BDF.RegisterModule({ Initialize = Initialize, GetSubmenu = GetSubmenu })

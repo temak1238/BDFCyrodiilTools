@@ -1,7 +1,7 @@
 -- Module: empties Cyrodiil reward mails, opens the containers, marks gear and known scripts as junk.
-local TCT = TemaksCyrodiilTools
+local BDF = BDFCyrodiilTools
 
-local NAME = TCT.name .. "_Cleanup"
+local NAME = BDF.name .. "_Cleanup"
 local TICK_MS = 300          -- one server request per tick at most
 local MIN_FREE_SLOTS = 4     -- a container can hold gear + geode + script + spare
 local MAIL_TIMEOUT = 5000
@@ -529,7 +529,7 @@ local function Toggle()
         return
     end
     if not sv.enabled then
-        Announce("%s is turned off in the settings: /tct", ACTION_NAME)
+        Announce("%s is turned off in the settings: /bdf", ACTION_NAME)
         return
     end
     if IsUnitInCombat("player") or IsUnitDeadOrReincarnating("player") then
@@ -560,7 +560,7 @@ local function Toggle()
     EVENT_MANAGER:RegisterForUpdate(NAME, TICK_MS, Tick)
 end
 
-TCT.ToggleCleanup = Toggle  -- used by Bindings.xml
+BDF.ToggleCleanup = Toggle  -- used by Bindings.xml
 
 local function OnSlash(args)
     local cmd, rest = zo_strtrim(args or ""):match("^(%S*)%s*(.-)$")
@@ -568,7 +568,7 @@ local function OnSlash(args)
     if cmd == "" then
         Toggle()
     elseif cmd == "menu" then
-        TCT.OpenSettings()
+        BDF.OpenSettings()
     elseif cmd == "keep" then
         sv.keepUncollected = not sv.keepUncollected
         Print(sv.keepUncollected
@@ -713,7 +713,7 @@ local function GetSubmenu()
 end
 
 local function Initialize()
-    sv = ZO_SavedVars:NewAccountWide(TCT.savedVars, 1, "Cleanup", DEFAULTS)
+    sv = ZO_SavedVars:NewAccountWide(BDF.savedVars, 1, "Cleanup", DEFAULTS)
 
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_MAIL_OPEN_MAILBOX, function()
         mailboxOpen = true
@@ -733,4 +733,4 @@ local function Initialize()
     AddKeybindButtons()
 end
 
-TCT.RegisterModule({ Initialize = Initialize, GetSubmenu = GetSubmenu })
+BDF.RegisterModule({ Initialize = Initialize, GetSubmenu = GetSubmenu })

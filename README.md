@@ -1,27 +1,32 @@
-# Temaks Cyrodiil Tools
+# BDF Cyrodiil Tools
 
 An Elder Scrolls Online addon by **@temak1238 (PC/EU)** with a collection of tools for Cyrodiil. Each tool has its own collapsible category in the settings and can be turned on or off separately.
+
+*In memory of the guild "Bruma Defence Force".*
 
 - **Cyrodiil Cleanup** clears out your Cyrodiil rewards with one key press.
 - **Auto Sell Junk** sells everything marked as junk when you talk to a merchant.
 - **Repair and Recharge** repairs your gear at merchants and recharges your weapons with soul gems.
 - **Quick Keep Claim** claims a keep for your guild as soon as you interact with it.
 - **Negate Alert** warns you when you are standing in an enemy Negate.
+- **Scroll Quest Picker** discards Elder Scroll quests you do not want, so you can ask for another one.
 
 > **AI disclosure:** The code of this addon was written by an AI assistant (Claude by Anthropic) under the direction of @temak1238, who tests it in the game.
 
 ## Installation
 
 1. Install [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html), version 43 or newer, which is required.
-2. Download `TemaksCyrodiilTools-<version>.zip` from the [latest release](https://github.com/temak1238/TemaksCyrodiilTools/releases/latest). Do not use the "Source code" archives, they have a different folder layout.
-3. Extract it into `Documents\Elder Scrolls Online\live\AddOns`, so that you get `AddOns\TemaksCyrodiilTools\TemaksCyrodiilTools.txt`.
-4. Restart the game and enable **Temaks Cyrodiil Tools** in the add-ons list.
-5. Bind a key for Cyrodiil Cleanup under Controls > Keybindings > Temaks Cyrodiil Tools.
-6. Type `/tct` and choose at least one guild for Quick Keep Claim. Nothing is claimed until you do.
+2. Download `BDFCyrodiilTools-<version>.zip` from the [latest release](https://github.com/temak1238/BDFCyrodiilTools/releases/latest). Do not use the "Source code" archives, they have a different folder layout.
+3. Extract it into `Documents\Elder Scrolls Online\live\AddOns`, so that you get `AddOns\BDFCyrodiilTools\BDFCyrodiilTools.txt`.
+4. Restart the game and enable **BDF Cyrodiil Tools** in the add-ons list.
+5. Bind a key for Cyrodiil Cleanup under Controls > Keybindings > BDF Cyrodiil Tools.
+6. Type `/bdf` and choose at least one guild for Quick Keep Claim. Nothing is claimed until you do.
 
 Tamriel Trade Centre is optional and only needed for the price limit.
 
 > **Upgrading from the standalone addons:** Disable or delete **Cyrodiil Cleanup** and **Quick Keep Claim** first, otherwise both versions react at the same time. Your key binding is kept, but the settings are not carried over.
+
+> **Upgrading from Temaks Cyrodiil Tools (1.3.5 or older):** This is the same addon under a new name. Close the game and delete the old folder `AddOns\TemaksCyrodiilTools`, otherwise both versions react at the same time. Your key binding is kept. To keep your settings, rename `SavedVariables\TemaksCyrodiilTools.lua` to `BDFCyrodiilTools.lua` and change `TemaksCyrodiilTools_SV` in its first line to `BDFCyrodiilTools_SV`.
 
 ## Cyrodiil Cleanup
 
@@ -114,11 +119,25 @@ Shows a colored screen border and a text while a Negate affects you: "ENEMY NEGA
 
 > **Note:** Addons cannot recolor the Negate itself or see where other players place one, so the alert appears once you are inside. Friendly Negate Magic and Suppression Field have no effect on allies and cannot be shown.
 
+## Scroll Quest Picker
+
+The Grand Warlord of your alliance (for example Grand Warlord Dortene) hands out a random Elder Scroll quest. Choose the scrolls you want in the settings. If you accept a quest for a different scroll, it is abandoned right away and you can talk to the Grand Warlord again.
+
+| Setting | Default |
+|---|---|
+| Enabled | on |
+| Skip the dialog | on |
+| Elder Scroll of Alma Ruma, Altadoon, Chim, Ghartok, Mnem, Ni-Mohk | none chosen |
+
+"Skip the dialog" selects the answers for you, so talking to the Grand Warlord is enough to get a quest. Once you have a quest you want, the normal dialog is shown again.
+
+Nothing is accepted or abandoned while no scroll is chosen. Quests shared by other players and quests that are already in your journal are never touched. You still talk to the Grand Warlord yourself for every attempt.
+
 ## Commands
 
 | Command | Effect |
 |---|---|
-| `/tct` or `/keepclaim` | Open the settings |
+| `/bdf` or `/keepclaim` | Open the settings |
 | `/cleanup` | Start or stop Cyrodiil Cleanup |
 | `/cleanup menu` | Open the settings |
 | `/cleanup keep` | Toggle keeping uncollected set items |
@@ -128,6 +147,7 @@ Cleanup settings are saved per account, keep claim settings per account and serv
 
 ## Known limitations
 
+- Elder Scroll quests are recognized by their English names, so Scroll Quest Picker only works with the English client.
 - Mails and containers are recognized by their English names. On other client languages, use `/cleanup name` to add container names.
 - Items without a TTC price are not considered valuable.
 - Containers cannot be opened in combat or while swimming. The addon waits up to a minute and then cancels.
@@ -136,7 +156,7 @@ Cleanup settings are saved per account, keep claim settings per account and serv
 
 ## Troubleshooting
 
-The last cleanup run is logged in `SavedVariables\TemaksCyrodiilTools.lua` under `log`. The game writes that file on `/reloadui` or logout. It also contains your account name, guild names and mail subjects, so remove those before posting it publicly.
+The last cleanup run is logged in `SavedVariables\BDFCyrodiilTools.lua` under `log`. The game writes that file on `/reloadui` or logout. It also contains your account name, guild names and mail subjects, so remove those before posting it publicly.
 
 ## Credits
 
@@ -145,7 +165,7 @@ These addons were looked at for ideas and for how to use the game's API. No code
 - RdK Group Tool by @s0rdrak: claiming keeps with a guild priority list, recharging weapons
 - LuiExtended / LuiData by @dack_janiels and others: ability ids of the Negate variants (MIT License)
 - PersonalAssistant: opening containers, selling junk, repairing and recharging
-- Dolgubon's Lazy Writ Creator: handling reward mails
+- Dolgubon's Lazy Writ Creator: handling reward mails, accepting and abandoning quests
 
 The settings menu uses LibAddonMenu-2.0.
 

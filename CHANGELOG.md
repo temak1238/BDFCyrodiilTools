@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- **Renamed from "Temaks Cyrodiil Tools" to "BDF Cyrodiil Tools"**, in memory of the guild "Bruma Defence Force". Delete the old folder `TemaksCyrodiilTools` when updating, see the README for keeping your settings. The settings now open with `/bdf`, `/tct` still works.
+- **New: Scroll Quest Picker** abandons Elder Scroll quests you do not want right after you accept them, so you can ask the Grand Warlord again. Choose the scrolls you want in the settings, nothing is accepted or abandoned until you do. The dialog can be skipped.
+
 ## 1.3.5
 
 - New option for Cyrodiil Cleanup: "Mark known scripts as junk" marks scribing scripts your current character already knows (off by default)

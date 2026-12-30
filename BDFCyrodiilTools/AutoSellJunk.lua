@@ -1,7 +1,7 @@
 -- Module: sells everything marked as junk when a merchant window opens.
-local TCT = TemaksCyrodiilTools
+local BDF = BDFCyrodiilTools
 
-local NAME = TCT.name .. "_AutoSellJunk"
+local NAME = BDF.name .. "_AutoSellJunk"
 local TITLE = "Auto Sell Junk"
 local REPORT_DELAY = 1500       -- time for the server to remove the sold items
 
@@ -65,8 +65,8 @@ local function GetSubmenu()
 end
 
 local function Initialize()
-    sv = ZO_SavedVars:NewAccountWide(TCT.savedVars, 1, "AutoSellJunk", DEFAULTS)
+    sv = ZO_SavedVars:NewAccountWide(BDF.savedVars, 1, "AutoSellJunk", DEFAULTS)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_OPEN_STORE, OnOpenStore)
 end
 
-TCT.RegisterModule({ Initialize = Initialize, GetSubmenu = GetSubmenu })
+BDF.RegisterModule({ Initialize = Initialize, GetSubmenu = GetSubmenu })

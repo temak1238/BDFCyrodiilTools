@@ -1,7 +1,7 @@
 -- Module: claims a keep for the player's guilds as soon as the claim dialog opens.
-local TCT = TemaksCyrodiilTools
+local BDF = BDFCyrodiilTools
 
-local NAME = TCT.name .. "_KeepClaim"
+local NAME = BDF.name .. "_KeepClaim"
 local TITLE = "Quick Keep Claim"
 
 local POLL_MS = 50              -- how often the claim is checked while the dialog is open
@@ -154,7 +154,7 @@ local function Update()
     elseif reason then
         ShowReason(reason, keepId)
     else
-        Announce("Choose a guild in the settings first: /tct")
+        Announce("Choose a guild in the settings first: /bdf")
         StopSession()
     end
 end
@@ -283,16 +283,16 @@ end
 
 local function Initialize()
     -- One set of settings per account and server, because guilds differ between servers.
-    sv = ZO_SavedVars:NewAccountWide(TCT.savedVars, 1, "KeepClaim-" .. GetWorldName(), DEFAULTS)
+    sv = ZO_SavedVars:NewAccountWide(BDF.savedVars, 1, "KeepClaim-" .. GetWorldName(), DEFAULTS)
 
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_START_KEEP_GUILD_CLAIM_INTERACTION, OnStartInteraction)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_END_KEEP_GUILD_CLAIM_INTERACTION, OnEndInteraction)
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_GUILD_CLAIM_KEEP_RESPONSE, OnClaimResponse)
 
-    SLASH_COMMANDS["/keepclaim"] = TCT.OpenSettings
+    SLASH_COMMANDS["/keepclaim"] = BDF.OpenSettings
 end
 
-TCT.RegisterModule({
+BDF.RegisterModule({
     Initialize = Initialize,
     GetSubmenu = GetSubmenu,
     OnPanelOpened = RefreshGuildChoices,
