@@ -11,6 +11,8 @@ An Elder Scrolls Online addon by **@temak1238 (PC/EU)** with a collection of too
 - **Negate Alert** warns you when you are standing in an enemy Negate.
 - **Scroll Quest Picker** discards Elder Scroll quests you do not want, so you can ask for another one.
 
+<img src="images/overview.png" alt="Settings panel with one category per tool" width="500">
+
 > **AI disclosure:** The code of this addon was written by an AI assistant (Claude by Anthropic) under the direction of @temak1238, who tests it in the game.
 
 ## Installation
@@ -43,6 +45,8 @@ Transmutation Geodes are never opened or marked. Gear and scripts that were alre
 | Inventory | Only opens the containers, the mailbox is not touched |
 
 Press the key again to stop.
+
+<img src="images/cyrodiil-cleanup.png" alt="Settings of Cyrodiil Cleanup" width="500">
 
 | Setting | Default |
 |---|---|
@@ -103,6 +107,12 @@ The guild list is checked from top to bottom. Guilds that already own a keep, or
 
 Shows a colored screen border and a text while a Negate affects you: "ENEMY NEGATE" for a hostile one, "FRIENDLY NEGATE" for a friendly Absorption Field. If both overlap, the enemy one is shown.
 
+| Enemy Negate | Friendly Negate |
+|---|---|
+| ![Pink screen border with the text ENEMY NEGATE](images/negate-enemy.jpg) | ![Green screen border with the text FRIENDLY NEGATE](images/negate-friendly.jpg) |
+
+*Shown with "Use the game's effect colors" turned on, which is why the enemy border is pink here. The default is red.*
+
 | Setting | Default |
 |---|---|
 | Enabled | on |
@@ -120,6 +130,8 @@ Shows a colored screen border and a text while a Negate affects you: "ENEMY NEGA
 > **Note:** Addons cannot recolor the Negate itself or see where other players place one, so the alert appears once you are inside. Friendly Negate Magic and Suppression Field have no effect on allies and cannot be shown.
 
 ## Scroll Quest Picker
+
+<img src="images/scroll-quest-picker.png" alt="Settings of Scroll Quest Picker with one scroll chosen" width="500">
 
 The Grand Warlord of your alliance (for example Grand Warlord Dortene) hands out a random Elder Scroll quest. Choose the scrolls you want in the settings. If you accept a quest for a different scroll, it is abandoned right away and you can talk to the Grand Warlord again.
 
